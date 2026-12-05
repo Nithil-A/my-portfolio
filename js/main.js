@@ -2,20 +2,9 @@
   "use strict";
 
   const DATA = window.PORTFOLIO_DATA;
-  const STORAGE_KEY = "mern_portfolio_custom_profile_v1";
   const THEME_KEY = "mern_portfolio_theme_v1";
   const THEMES = ["obsidian", "midnight", "light"];
-
-  // Merge saved personalization if present
-  let profile = { ...DATA.personalInfo };
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      profile = { ...profile, ...JSON.parse(saved) };
-    }
-  } catch {
-    // Ignore storage errors
-  }
+  const profile = DATA.personalInfo;
 
   /* ========================================================================
      1. Personal Info Hydration
@@ -26,10 +15,7 @@
     document.getElementById("availabilityBadge").textContent = profile.availability;
     document.getElementById("aboutSummaryText").textContent = profile.summary;
     document.getElementById("footerOwner").textContent = profile.name;
-    document.getElementById("navBrandText").textContent =
-      profile.name !== DATA.personalInfo.name
-        ? `${profile.name.toLowerCase().replace(/\s+/g, ".")}()`
-        : profile.brandTag;
+    document.getElementById("navBrandText").textContent = profile.brandTag;
 
     const linksEl = document.getElementById("contactLinks");
     const items = [
@@ -198,11 +184,116 @@
   /* ========================================================================
      5. Experience Timeline
      ======================================================================== */
+  function formatHighlightText(text) {
+    const idx = text.indexOf(":");
+    if (idx > 0 && idx < 56) {
+      const label = text.slice(0, idx + 1);
+      const rest = text.slice(idx + 1);
+      return `<strong class="bullet-lead">${escapeHtml(label)}</strong>${escapeHtml(rest)}`;
+    }
+    return escapeHtml(text);
+  }
+
   function renderExperience() {
     const container = document.getElementById("experienceList");
     container.innerHTML = DATA.experiences
-      .map(
-        (exp) => `
+      .map((exp) => {
+        const projectTitleHtml = exp.projectTitle
+          ? `<div class="exp-project-title mono">${escapeHtml(exp.projectTitle)}</div>`
+          : "";
+
+        const apisHtml =
+          exp.externalApis && exp.externalApis.length
+            ? `
+            <div class="exp-apis-row">
+              <span class="exp-apis-label mono">External APIs Integrated:</span>
+              ${exp.externalApis
+                .map((api) => `<span class="api-pill mono">${escapeHtml(api)}</span>`)
+                .join("")}
+            </div>
+          `
+            : "";
+
+        const workflowHtml =
+          exp.workflow && exp.workflow.length
+            ? `
+            <div class="exp-workflow-block">
+              <button
+                type="button"
+                class="workflow-toggle-btn mono"
+                aria-expanded="false"
+                data-workflow-toggle="${escapeHtml(exp.id)}"
+              >
+                <span>Application &amp; Booking Workflow (${exp.workflow.length} Stages)</span>
+                <span class="workflow-chevron" aria-hidden="true">▾</span>
+              </button>
+              <div class="workflow-drawer" id="workflow-${escapeHtml(exp.id)}" aria-hidden="true">
+                <div class="workflow-drawer-inner">
+                  <ol class="exp-workflow-list">
+                    ${exp.workflow
+                      .map(
+                        (step, idx) => `
+                        <li class="exp-workflow-step">
+                          <span class="wf-step-num mono">0${idx + 1}</span>
+                          <div>
+                            <div class="wf-step-title">${escapeHtml(step.title)}</div>
+                            <p class="wf-step-detail">${escapeHtml(step.detail)}</p>
+                          </div>
+                        </li>
+                      `
+                      )
+                      .join("")}
+                  </ol>
+                </div>
+              </div>
+            </div>
+          `
+            : "";
+
+        const projectsHtml =
+          exp.projects && exp.projects.length
+            ? `
+            <div class="exp-projects-grid">
+              ${exp.projects
+                .map(
+                  (proj) => `
+                  <div class="exp-project-card">
+                    <div class="exp-project-header">
+                      <h4 class="exp-project-name">${escapeHtml(proj.title)}</h4>
+                    </div>
+                    <ul class="exp-bullets">
+                      ${proj.highlights.map((item) => `<li>${formatHighlightText(item)}</li>`).join("")}
+                    </ul>
+                    <div class="exp-tech">
+                      ${proj.tech.map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("")}
+                    </div>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+          `
+            : "";
+
+        const bulletsHtml =
+          exp.highlights && exp.highlights.length
+            ? `
+            <ul class="exp-bullets">
+              ${exp.highlights.map((item) => `<li>${formatHighlightText(item)}</li>`).join("")}
+            </ul>
+          `
+            : "";
+
+        const techHtml =
+          exp.tech && exp.tech.length
+            ? `
+            <div class="exp-tech">
+              ${exp.tech.map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("")}
+            </div>
+          `
+            : "";
+
+        return `
         <article class="exp-card spotlight-card reveal">
           <span class="exp-node" aria-hidden="true"></span>
           <div class="exp-header">
@@ -212,6 +303,7 @@
                 <span class="exp-project-tag mono">${escapeHtml(exp.projectTag)}</span>
               </div>
               <div class="exp-role">${escapeHtml(exp.role)}</div>
+              ${projectTitleHtml}
             </div>
             <div class="exp-meta">
               <div class="exp-period mono">${escapeHtml(exp.period)}</div>
@@ -219,25 +311,39 @@
             </div>
           </div>
 
+          ${apisHtml}
+
           <p class="exp-summary">${escapeHtml(exp.summary)}</p>
 
-          <ul class="exp-bullets">
-            ${exp.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-          </ul>
-
-          <div class="exp-tech">
-            ${exp.tech.map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`).join("")}
-          </div>
+          ${projectsHtml}
+          ${bulletsHtml}
+          ${workflowHtml}
+          ${techHtml}
         </article>
-      `
-      )
+      `;
+      })
       .join("");
+
+    container.querySelectorAll("[data-workflow-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const drawer = document.getElementById(`workflow-${btn.dataset.workflowToggle}`);
+        const isOpen = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        btn.classList.toggle("open", !isOpen);
+        drawer.classList.toggle("open", !isOpen);
+        drawer.setAttribute("aria-hidden", String(isOpen));
+      });
+    });
   }
 
   /* ========================================================================
-     6. Corporate Travel CRM Interactive Workflow
+     6. Corporate Travel CRM Interactive Workflow & Microservice Explorer
      ======================================================================== */
   function initCrmWorkflow() {
+    const viewTabs = document.querySelectorAll("[data-crm-view]");
+    const paneFlow = document.getElementById("crmPaneFlow");
+    const paneModules = document.getElementById("crmPaneModules");
+
     const track = document.getElementById("crmPipelineTrack");
     const actorEl = document.getElementById("inspectorActor");
     const titleEl = document.getElementById("inspectorTitle");
@@ -248,27 +354,51 @@
     const simBtn = document.getElementById("simulateCrmBtn");
     const simText = document.getElementById("simulateBtnText");
 
-    let activeStep = 0;
+    const infraStrip = document.getElementById("crmInfraStrip");
+    const servicesStrip = document.getElementById("crmServicesStrip");
+    const suppliersStrip = document.getElementById("crmSuppliersStrip");
+    const modulesGrid = document.getElementById("crmModulesGrid");
+    const modBadgeEl = document.getElementById("modInspectorBadge");
+    const modTitleEl = document.getElementById("modInspectorTitle");
+    const modSubEl = document.getElementById("modInspectorSub");
+    const modSummaryEl = document.getElementById("modInspectorSummary");
+    const modCapsEl = document.getElementById("modInspectorCaps");
+    const modTagsEl = document.getElementById("modInspectorTags");
+
+    if (servicesStrip && DATA.crmServices) {
+      servicesStrip.innerHTML = DATA.crmServices
+        .map((svc) => `<span class="service-pill">${escapeHtml(svc)}</span>`)
+        .join("");
+    }
+
+    if (suppliersStrip && DATA.crmSuppliers) {
+      suppliersStrip.innerHTML = DATA.crmSuppliers
+        .map((sup) => `<span class="supplier-pill mono">${escapeHtml(sup)}</span>`)
+        .join("");
+    }
+
+    let currentView = "booking";
     let simTimer = null;
 
-    track.innerHTML = DATA.crmWorkflow
-      .map(
-        (item, idx) => `
-        <button type="button" class="pipe-node ${idx === 0 ? "active" : ""}" data-step="${idx}">
-          <span class="pipe-step-num mono">0${item.step}</span>
-          <span class="pipe-actor mono">${escapeHtml(item.actor)}</span>
-          <div class="pipe-title">${escapeHtml(item.title)}</div>
-        </button>
-      `
-      )
-      .join("");
+    function getFlowItems() {
+      return currentView === "enquiry" ? DATA.crmEnquiryWorkflow : DATA.crmWorkflow;
+    }
 
-    const nodes = track.querySelectorAll(".pipe-node");
+    function stopSimulation() {
+      if (simTimer) {
+        clearInterval(simTimer);
+        simTimer = null;
+      }
+      simText.textContent =
+        currentView === "enquiry" ? "Simulate Enquiry Flow" : "Simulate Live Flow";
+    }
 
     function selectStep(idx) {
-      activeStep = idx;
-      const item = DATA.crmWorkflow[idx];
+      const items = getFlowItems();
+      const item = items[idx];
+      if (!item) return;
 
+      const nodes = track.querySelectorAll(".pipe-node");
       nodes.forEach((node, i) => {
         node.classList.toggle("active", i === idx);
         node.classList.toggle("completed", i < idx);
@@ -284,41 +414,137 @@
       logEl.textContent = item.log;
     }
 
-    nodes.forEach((node) => {
-      node.addEventListener("click", () => {
+    function renderFlowPipeline() {
+      const items = getFlowItems();
+      track.classList.toggle("cols-4", items.length === 4);
+      track.innerHTML = items
+        .map(
+          (item, idx) => `
+          <button type="button" class="pipe-node ${idx === 0 ? "active" : ""}" data-step="${idx}">
+            <span class="pipe-step-num mono">0${item.step}</span>
+            <span class="pipe-actor mono">${escapeHtml(item.actor)}</span>
+            <div class="pipe-title">${escapeHtml(item.title)}</div>
+          </button>
+        `
+        )
+        .join("");
+
+      track.querySelectorAll(".pipe-node").forEach((node) => {
+        node.addEventListener("click", () => {
+          stopSimulation();
+          selectStep(parseInt(node.dataset.step, 10));
+        });
+      });
+
+      selectStep(0);
+    }
+
+    function selectModule(idx) {
+      const mod = DATA.crmModules[idx];
+      if (!mod) return;
+
+      modulesGrid.querySelectorAll(".module-card").forEach((card, i) => {
+        card.classList.toggle("active", i === idx);
+      });
+
+      modBadgeEl.textContent = mod.badge;
+      modTitleEl.textContent = mod.name;
+      modSubEl.textContent = mod.subtitle;
+      modSummaryEl.textContent = mod.summary;
+      modCapsEl.innerHTML = mod.capabilities
+        .map((cap) => `<li>${formatHighlightText(cap)}</li>`)
+        .join("");
+      modTagsEl.innerHTML = mod.tags
+        .map((t) => `<span class="tech-chip">${escapeHtml(t)}</span>`)
+        .join("");
+    }
+
+    function renderModulesView() {
+      infraStrip.innerHTML = DATA.crmInfra
+        .map(
+          (item) => `
+          <div class="infra-pill-card">
+            <span class="infra-label mono">${escapeHtml(item.label)}</span>
+            <div class="infra-value">${escapeHtml(item.value)}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      modulesGrid.innerHTML = DATA.crmModules
+        .map(
+          (mod, idx) => `
+          <button type="button" class="module-card ${idx === 0 ? "active" : ""}" data-mod-idx="${idx}">
+            <span class="pipe-step-num mono">0${idx + 1}</span>
+            <span class="pipe-actor mono">${escapeHtml(mod.subtitle)}</span>
+            <div class="pipe-title">${escapeHtml(mod.name)}</div>
+          </button>
+        `
+        )
+        .join("");
+
+      modulesGrid.querySelectorAll(".module-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          selectModule(parseInt(card.dataset.modIdx, 10));
+        });
+      });
+
+      selectModule(0);
+    }
+
+    viewTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const nextView = tab.dataset.crmView;
+        if (nextView === currentView) return;
+
         stopSimulation();
-        selectStep(parseInt(node.dataset.step, 10));
+        currentView = nextView;
+
+        viewTabs.forEach((t) => {
+          const isActive = t.dataset.crmView === nextView;
+          t.classList.toggle("active", isActive);
+          t.setAttribute("aria-selected", String(isActive));
+        });
+
+        const showModules = nextView === "modules";
+        paneFlow.hidden = showModules;
+        paneModules.hidden = !showModules;
+        paneFlow.classList.toggle("active", !showModules);
+        paneModules.classList.toggle("active", showModules);
+
+        if (!showModules) {
+          stopSimulation();
+          renderFlowPipeline();
+        }
       });
     });
-
-    function stopSimulation() {
-      if (simTimer) {
-        clearInterval(simTimer);
-        simTimer = null;
-        simText.textContent = "Simulate Live Flow";
-      }
-    }
 
     simBtn.addEventListener("click", () => {
       if (simTimer) {
         stopSimulation();
         return;
       }
+      const items = getFlowItems();
       simText.textContent = "Running Simulation...";
       selectStep(0);
       let step = 0;
       simTimer = setInterval(() => {
         step++;
-        if (step >= DATA.crmWorkflow.length) {
+        if (step >= items.length) {
           stopSimulation();
-          showToast("Corporate Travel CRM lifecycle completed!");
+          showToast(
+            currentView === "enquiry"
+              ? "AI Enquiry → Quotation lifecycle completed!"
+              : "Corporate Travel CRM lifecycle completed!"
+          );
           return;
         }
         selectStep(step);
       }, 1500);
     });
 
-    selectStep(0);
+    renderFlowPipeline();
+    renderModulesView();
   }
 
   /* ========================================================================
@@ -570,7 +796,7 @@
   }
 
   /* ========================================================================
-     12. Theme Toggle, Mobile Drawer, Personalize Modal & Contact Form
+     12. Theme Toggle, Mobile Drawer & Contact Form
      ======================================================================== */
   function initThemeToggle() {
     const savedTheme = localStorage.getItem(THEME_KEY);
@@ -608,67 +834,6 @@
     });
 
     links.forEach((l) => l.addEventListener("click", close));
-  }
-
-  function initPersonalizeModal() {
-    const modal = document.getElementById("personalizeModal");
-    const openBtn = document.getElementById("personalizeBtn");
-    const closeBtn = document.getElementById("closeModalBtn");
-    const resetBtn = document.getElementById("resetPersonalizeBtn");
-    const form = document.getElementById("personalizeForm");
-
-    const fields = {
-      name: document.getElementById("editName"),
-      location: document.getElementById("editLocation"),
-      email: document.getElementById("editEmail"),
-      github: document.getElementById("editGithub"),
-      linkedin: document.getElementById("editLinkedin")
-    };
-
-    function open() {
-      fields.name.value = profile.name;
-      fields.location.value = profile.location;
-      fields.email.value = profile.email;
-      fields.github.value = profile.github;
-      fields.linkedin.value = profile.linkedin;
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-    }
-
-    function close() {
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-    }
-
-    openBtn.addEventListener("click", open);
-    closeBtn.addEventListener("click", close);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) close();
-    });
-
-    resetBtn.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      profile = { ...DATA.personalInfo };
-      renderProfileInfo();
-      close();
-      showToast("Restored default details");
-    });
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      profile = {
-        ...profile,
-        name: fields.name.value.trim() || DATA.personalInfo.name,
-        location: fields.location.value.trim() || DATA.personalInfo.location,
-        email: fields.email.value.trim() || DATA.personalInfo.email,
-        github: fields.github.value.trim() || DATA.personalInfo.github,
-        linkedin: fields.linkedin.value.trim() || DATA.personalInfo.linkedin
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-      renderProfileInfo();
-      close();
-      showToast("Portfolio details updated!");
-    });
   }
 
   function initContactForm() {
@@ -740,7 +905,6 @@
     initNetworkCanvas();
     initThemeToggle();
     initMobileMenu();
-    initPersonalizeModal();
     initContactForm();
   });
 })();

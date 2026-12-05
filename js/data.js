@@ -1,38 +1,37 @@
 /**
  * Portfolio Data Configuration
  * ----------------------------
- * Edit the personalInfo fields below to add your name and contact links,
- * or use the "Personalize" button directly inside the portfolio UI.
+ * Edit the personalInfo fields below to add your name and contact links.
  */
 
 window.PORTFOLIO_DATA = {
   personalInfo: {
-    name: "MERN Stack Engineer", // Replace with your full name, e.g. "Rahul Nair"
+    name: "Full-Stack Backend Engineer", // Replace with your full name, e.g. "Rahul Nair"
     brandTag: "dev.backend()",
-    role: "Backend-Focused MERN Stack Developer",
-    experienceYears: "3.5+",
+    role: "Backend-Focused Full-Stack Developer",
+    experienceYears: "4.3",
     location: "Kerala / Bangalore, India",
     availability: "Open to Backend & Full-Stack Opportunities",
-    email: "hello@yourdomain.dev",
-    github: "https://github.com/yourusername",
-    linkedin: "https://linkedin.com/in/yourusername",
+    email: "nithilpanangattiri@gmail.com",
+    github: "https://github.com/Nithil-A",
+    linkedin: "www.linkedin.com/in/nithil-a-",
     summary:
-      "Backend-focused MERN Stack Developer with 3.5+ years of experience in building scalable and high-performance web applications. Currently specializing in Node.js, Express.js, and MongoDB, with strong expertise in designing and developing robust RESTful and GraphQL APIs. Proficient in JavaScript and modern web technologies, with a focus on writing clean, maintainable, and efficient code. Experienced in developing backend systems with an emphasis on performance, scalability, and reliability."
+      "Results-driven Backend-Focused Full-Stack Developer with 4.3 years of experience designing, developing, and scaling high-performance web applications and enterprise platforms. Specializing in Node.js, Express.js, TypeScript, React.js, MongoDB, PostgreSQL, and MySQL, with deep expertise in architecting RESTful, GraphQL, and tRPC APIs, multi-level approval workflows, and AI-powered automation using OpenAI. Proven track record of leveraging AI-assisted development workflows (Cursor IDE, Claude Opus, Codex) to accelerate delivery while maintaining clean, secure, and production-grade code."
   },
 
   typingRoles: [
-    "Scalable Node.js & Express Architectures",
-    "RESTful & GraphQL API Engineering",
-    "Corporate Travel CRM Workflows",
-    "PostgreSQL & MongoDB Data Modeling",
-    "JWT, OAuth & RBAC Security Systems"
+    "RESTful, GraphQL & tRPC APIs",
+    "Multi-Level Approval Workflows",
+    "OpenAI Expense & Quote Automation",
+    "Node.js, Express.js & TypeScript Systems",
+    "MongoDB, PostgreSQL & MySQL Engineering"
   ],
 
   stats: [
-    { value: 3.5, suffix: "+", label: "Years Experience", decimals: 1 },
+    { value: 4.3, suffix: " yrs", label: "Experience", decimals: 1 },
     { value: 3, suffix: "", label: "Tech Companies", decimals: 0 },
-    { value: 2, suffix: "", label: "API Paradigms (REST & GraphQL)", decimals: 0 },
-    { value: 15, suffix: "+", label: "Core Technologies", decimals: 0 }
+    { value: 3, suffix: "", label: "API Paradigms (REST · GraphQL · tRPC)", decimals: 0 },
+    { value: 20, suffix: "+", label: "Core & AI Technologies", decimals: 0 }
   ],
 
   apiPlayground: {
@@ -42,16 +41,12 @@ window.PORTFOLIO_DATA = {
       status: "200 OK",
       latency: "14ms",
       payload: {
-        stack: "MERN + PostgreSQL + GraphQL",
-        experience: "3.5+ years",
-        coreFocus: [
-          "Node.js & Express.js",
-          "RESTful & GraphQL APIs",
-          "MongoDB & PostgreSQL",
-          "JWT, OAuth & RBAC"
-        ],
-        domainExpertise: "Corporate Travel CRM & Booking Systems",
-        codeQuality: "Clean, maintainable, tested with Jest & RTL"
+        role: "Backend-Focused Full-Stack Developer",
+        experience: "4.3 years",
+        apiArchitecture: ["RESTful APIs", "GraphQL (PostGraphile)", "tRPC (Type-Safe)"],
+        databases: ["MongoDB", "PostgreSQL", "MySQL"],
+        aiIntegration: "OpenAI API (Invoice Extraction & NL Quote Parsing)",
+        aiTooling: ["Cursor IDE", "Claude Opus", "OpenAI Codex"]
       }
     },
     graphql: {
@@ -62,11 +57,11 @@ window.PORTFOLIO_DATA = {
       payload: {
         query: "query GetBackendCapabilities { ... }",
         data: {
-          engine: "PostGraphile + Node.js + Express",
+          engine: "PostGraphile + Node.js + Express + tRPC",
           database: "PostgreSQL (Optimized Queries & Migrations)",
           storage: "AWS S3 (Image & Video Media Pipeline)",
-          security: ["JWT Authentication", "Role-Based Access Control"],
-          uiIntegration: ["React.js", "PrimeReact", "Tailwind CSS"]
+          security: ["JWT", "OAuth", "Role-Based Access Control (RBAC)"],
+          uiIntegration: ["React.js", "TypeScript", "PrimeReact", "Tailwind CSS"]
         }
       }
     },
@@ -76,14 +71,35 @@ window.PORTFOLIO_DATA = {
       status: "201 Created",
       latency: "22ms",
       payload: {
-        module: "Corporate Travel CRM",
-        services: ["Flights", "Hotel", "Insurance", "Transfer", "Meet & Assist"],
+        module: "B2B Corporate Travel CRM",
+        services: [
+          "Flight",
+          "Hotel",
+          "Transfer (Local & International)",
+          "Visa (Inbound & Outbound)",
+          "Insurance",
+          "Meet & Assist",
+          "Train",
+          "Private Jet",
+          "Cargo",
+          "International Driving License"
+        ],
+        suppliers: [
+          "Amadeus",
+          "Sabre",
+          "YGG (Yanolja Go Global)",
+          "Expedia",
+          "Hotelbeds",
+          "Viator",
+          "Tune Protect"
+        ],
+        aiAutomation: "OpenAI bill/invoice OCR & per-diem extraction",
         workflow: [
           "1. Employee creates trip & adds services",
-          "2. Approval request routed to Approver",
-          "3. Approver approves trip request",
+          "2. Multi-level hierarchical approval check (scope & budget)",
+          "3. Approver authorizes trip request",
           "4. Travel Agent issues ticket",
-          "5. Invoice sent to Corporate Admin for reimbursement"
+          "5. Corporate Admin verifies invoice & reimbursement"
         ]
       }
     }
@@ -94,20 +110,33 @@ window.PORTFOLIO_DATA = {
       id: "gewan",
       company: "Gewan Infotech",
       location: "Thrissur, Kerala",
-      role: "Backend / MERN Stack Developer",
-      period: "Current Focus",
+      role: "Software Developer (Full-Stack / Backend)",
+      period: "September 2025 – Present",
       isCurrent: true,
-      projectTag: "Corporate Travel CRM",
+      projectTag: "Travel CRM · HRMS · OpenAI",
       summary:
-        "Architecting and building an end-to-end Corporate Travel CRM platform designed to streamline enterprise business travel bookings, multi-level approvals, ticketing, and expense reimbursement.",
-      highlights: [
-        "Developing full corporate travel management modules supporting Flights, Hotels, Travel Insurance, Transfers, and Meet & Assist services.",
-        "Implemented the multi-stage trip lifecycle: employees create trips and attach required travel services before submitting for approval.",
-        "Built role-driven approval pipelines enabling designated approvers to review and authorize travel requests seamlessly.",
-        "Enabled post-approval ticketing workflows where travel agents issue tickets and generate invoices.",
-        "Integrated corporate billing handoff so invoices are routed to Corporate Admins for reimbursement and expense verification."
-      ],
-      tech: ["Node.js", "Express.js", "MongoDB", "React.js", "REST API", "RBAC", "Travel CRM"]
+        "Leading backend and full-stack architecture across flagship enterprise platforms—combining a B2B Corporate Travel CRM powered by OpenAI automation and multi-level approvals with an end-to-end type-safe Enterprise HRMS.",
+      projects: [
+        {
+          title: "Project 1: B2B Corporate Travel CRM Platform",
+          highlights: [
+            "Multi-Module Architecture: Engineered a scalable B2B corporate travel management platform featuring dedicated portals for Corporate Admins, End Users (Employees), and Travel Agencies to streamline end-to-end flight, hotel, and transfer bookings.",
+            "Configurable Multi-Level Approval Engine: Built dynamic hierarchical approval workflows allowing corporate admins to onboard employees, define multi-stage approvers, and enforce scope and budget controls before routing approved requests to travel agents for ticketing.",
+            "AI-Powered Expense & Quote Automation: Integrated OpenAI APIs to automate bill and invoice data extraction for employee expense reimbursements and per-diem claims, as well as natural-language trip inquiry parsing to generate rapid travel quotes.",
+            "Backend & Database Engineering: Designed normalized MongoDB schemas, built complex MongoDB aggregation pipelines for reporting, and developed high-throughput RESTful CRUD APIs containerized with Docker and deployed via CI/CD.",
+            "AI-Accelerated Development: Leveraged AI-first development workflows using Cursor IDE alongside Claude Opus and OpenAI Codex to accelerate feature delivery, code refactoring, and automated test coverage."
+          ],
+          tech: ["Node.js", "Express.js", "TypeScript", "MongoDB", "React", "SCSS", "OpenAI", "Docker", "CI/CD"]
+        },
+        {
+          title: "Project 2: Enterprise HRMS Application",
+          highlights: [
+            "End-to-End HR & Payroll System: Architected an internal HRMS platform with role-segregated Admin (HR/Owners) and Employee portals supporting onboarding, personal records, attendance tracking, leave workflows, payroll, compensation, and End-of-Service (EOS) calculations.",
+            "Type-Safe APIs & Organizational Analytics: Built end-to-end type-safe APIs using tRPC, Node.js, and TypeScript backed by MySQL, delivering real-time financial reports and workforce analytics across multi-level organizational hierarchies."
+          ],
+          tech: ["Node.js", "TypeScript", "React", "tRPC", "MySQL"]
+        }
+      ]
     },
     {
       id: "coffeebeans",
@@ -134,100 +163,289 @@ window.PORTFOLIO_DATA = {
       id: "squad",
       company: "Squad Technologies Pvt Ltd",
       location: "Thrissur, Kerala",
-      role: "Jr. Backend Developer",
+      role: "Backend / Full-Stack Developer",
       period: "March 2022 – September 2024",
       isCurrent: false,
-      projectTag: "Travel CRM & REST APIs",
+      projectTag: "Moonstride · B2B Travel CRM",
+      projectTitle: "B2B Travel CRM — Third-Party Inventory & Booking Engine (Moonstride)",
+      externalApis: ["Viator API", "OneWay2Italy Tour API", "Cruise Booking API"],
       summary:
-        "Built foundational backend services, third-party travel API integrations, database schemas, and secure authentication systems for web applications.",
+        "Built and maintained backend services and third-party supplier integrations for Moonstride, a B2B travel CRM and booking platform tailored for travel agencies, tour operators, and destination management companies. Focused on enabling users to search live travel inventory, inspect tour details, check real-time availability, compare pricing across suppliers, and complete bookings through centralized API configuration management.",
       highlights: [
-        "Integrating third-party APIs: Successfully integrated third-party APIs into our travel CRM system, enhancing functionality across tour booking modules.",
-        "Develop and maintain backend systems: Design, build and maintain efficient, reusable and reliable code. Develop RESTful API to support various web applications, optimize applications for maximum speed and scalability.",
-        "Database Management: Design and implement database schemas using MongoDB and MySQL.",
-        "Collaborate with Cross-Functional Teams: Work closely with frontend developers to integrate user-facing elements with server-side logic.",
-        "Ensure Security and Data Protection: Implement authentication and authorization systems using JWT and OAuth.",
-        "Stay up-to-date with emerging technologies and industry trends."
+        "Viator API Certification & Production Rollout: Integrated the Viator API, fulfilled all supplier certification criteria, and deployed the integration to production.",
+        "Multi-Supplier Tour & Cruise Integration: Connected OneWay2Italy tour APIs and cruise booking APIs to support end-to-end search, detail views, availability checks, price comparison, and booking.",
+        "Scalable REST APIs & Data Layer: Designed reusable, maintainable RESTful APIs in Node.js and Express.js backed by MongoDB and MySQL schemas, optimizing performance and reliability."
       ],
-      tech: ["Node.js", "Express.js", "REST API", "MongoDB", "MySQL", "Third-Party APIs", "JWT", "OAuth"]
+      workflow: [
+        {
+          title: "Supplier & API Configuration Management",
+          detail:
+            "Administrators and backend services manage supplier credentials, endpoints, and environment configurations so external inventory sources can be toggled and maintained cleanly without hardcoding supplier logic."
+        },
+        {
+          title: "Inventory Search & Detail Retrieval",
+          detail:
+            "Users query tours, activities, and cruises through RESTful endpoints that aggregate and normalize responses from integrated third-party APIs (Viator, OneWay2Italy, and Cruise APIs) to display rich product details."
+        },
+        {
+          title: "Availability & Price Comparison",
+          detail:
+            "The system checks real-time availability and presents comparative pricing options so travel agents and users can evaluate choices side by side."
+        },
+        {
+          title: "Booking Execution & Persistence",
+          detail:
+            "Once a selection is confirmed, the platform processes the booking request with the supplier API and persists booking records, user states, and operational data across MongoDB and MySQL databases."
+        },
+        {
+          title: "Authentication & Cross-Team Delivery",
+          detail:
+            "Protected endpoints using JWT and OAuth authentication/authorization while collaborating closely with frontend engineers to deliver seamless end-to-end booking flows."
+        }
+      ],
+      tech: ["Node.js", "Express.js", "JavaScript", "REST APIs", "MongoDB", "MySQL", "JWT", "OAuth"]
     }
+  ],
+
+  crmServices: [
+    "Flight",
+    "Hotel",
+    "Transfer (Local & International)",
+    "Visa (Inbound & Outbound)",
+    "Insurance",
+    "Meet & Assist",
+    "Train",
+    "Private Jet",
+    "Cargo",
+    "International Driving License"
+  ],
+
+  crmSuppliers: [
+    "Amadeus",
+    "Sabre",
+    "YGG (Yanolja Go Global)",
+    "Expedia",
+    "Hotelbeds",
+    "Viator",
+    "Tune Protect"
   ],
 
   crmWorkflow: [
     {
       step: 1,
-      actor: "Employee",
-      title: "Create Trip & Add Services",
-      badge: "POST /trips",
-      services: ["Flights", "Hotel", "Insurance", "Transfer", "Meet & Assist"],
+      actor: "Employee Portal",
+      title: "Trip Card & Supplier Search",
+      badge: "Amadeus · Sabre · YGG · Expedia · Hotelbeds",
+      services: [
+        "Flight",
+        "Hotel",
+        "Transfer (Local & Intl)",
+        "Visa (Inbound & Outbound)",
+        "Insurance",
+        "Train",
+        "Private Jet",
+        "Cargo",
+        "In/Out-Policy"
+      ],
       description:
-        "Employee initiates a corporate trip request, selects travel dates, and attaches required services (flights, hotel stays, insurance, airport transfers, or meet & assist).",
-      log: "[CRM] Trip #TRV-4082 created by Employee -> 3 services attached -> Status: PENDING_APPROVAL"
+        "Employee creates a Trip Card (name, travel dates, assigned purpose), searches live travel inventory via Amadeus, Sabre, YGG (Yanolja Go Global), Expedia, Hotelbeds, Viator, and Tune Protect, and attaches services evaluated against Corporate Travel Policies (In-Policy vs Out-of-Policy).",
+      log: "[GDS] Amadeus/Sabre/Expedia/Hotelbeds rates fetched -> Selected options added to Trip #TRV-4082 (IN_POLICY)"
     },
     {
       step: 2,
       actor: "Approval Engine",
-      title: "Route for Approval",
-      badge: "RBAC Policy Check",
-      services: ["Budget Rules", "JWT Auth", "Notifications"],
+      title: "Multi-Level Policy Routing",
+      badge: "Static · Org · Budget Owner",
+      services: ["Level 1..N", "Company → Dept → Cost Center", "Budget Owner"],
       description:
-        "Backend validates user permissions via JWT/RBAC, checks corporate travel policy limits, and dispatches the trip request to the designated approver.",
-      log: "[AUTH] RBAC verified -> Policy check passed -> Routed to Manager Approval Queue"
+        "Routes the trip through the employee's assigned multi-level Approval Policy. Each level supports Static approvers (specific employees) or Dynamic resolution via Org Structure (Company → Department → Cost Center) or Budget Owner rules.",
+      log: "[POLICY] L1: Org Structure (Engineering/CC-204) -> L2: Budget Owner -> Dispatched for approval"
     },
     {
       step: 3,
-      actor: "Approver",
-      title: "Review & Approve Request",
+      actor: "Approvers",
+      title: "Multi-Approver Sign-Off",
       badge: "PATCH /trips/:id/approve",
-      services: ["Audit Trail", "Status Transition"],
+      services: ["Sequential Levels", "All-Approver Rule", "Audit Trail"],
       description:
-        "Approver reviews itinerary details and estimated fares, then approves the trip request, unlocking fulfillment permissions for the travel desk.",
-      log: "[APPROVAL] Trip #TRV-4082 approved by Approver -> Ticket issuance unlocked"
+        "Every configured approver across Level 1, Level 2, etc. reviews the trip request, policy flags, and cost breakdown. All required approvers must approve before dispatching to the assigned Travel Agency.",
+      log: "[APPROVAL] L1 & L2 Approvers signed off Trip #TRV-4082 -> Forwarded to assigned Travel Agency"
     },
     {
       step: 4,
-      actor: "Travel Agent",
-      title: "Issue Tickets & Vouchers",
-      badge: "POST /bookings/issue",
-      services: ["GDS / 3rd-Party APIs", "E-Ticket", "Hotel Voucher"],
+      actor: "Travel Agency",
+      title: "Issue Tickets via 3rd-Party APIs",
+      badge: "POST /agency/tickets/issue",
+      services: ["Assigned Agency", "Amadeus / Sabre Ticketing", "PNR & Invoice"],
       description:
-        "After approval, the travel agent issues flight tickets, confirms hotel & transfer bookings via integrated APIs, and generates the official trip invoice.",
-      log: "[TICKETING] E-Ticket & vouchers issued for Trip #TRV-4082 -> Invoice #INV-9104 generated"
+        "The corporate's assigned Travel Agency reviews the approved service request, issues flight/hotel tickets through integrated GDS/supplier APIs, and publishes ticket documents directly to the employee's profile.",
+      log: "[AGENCY] PNR #AM84K2 issued via GDS API -> E-Ticket synced to Employee Portal"
     },
     {
       step: 5,
-      actor: "Corporate Admin",
-      title: "Verify Invoice & Reimburse",
-      badge: "POST /expenses/verify",
-      services: ["Invoice Audit", "Reimbursement", "Expense Ledger"],
+      actor: "Corporate Admin & Employee",
+      title: "Journey, Reports & AI Expenses",
+      badge: "Reports + OpenAI OCR",
+      services: ["Booking & Sales Reports", "Approval Analytics", "OpenAI Reimbursement"],
       description:
-        "The generated invoice is transmitted to the Corporate Admin to verify charges, reconcile expenses, and settle employee reimbursement.",
-      log: "[FINANCE] Invoice #INV-9104 verified by Corporate Admin -> Reimbursement cleared"
+        "Employee views confirmed tickets and begins the journey. Corporate Admins monitor real-time Booking, Approval, and Sales reports while OpenAI automates bill/invoice extraction for reimbursement and per-diem claims.",
+      log: "[ANALYTICS] Booking & Sales reports updated -> OpenAI extracted invoice #INV-9104 for per-diem claim"
+    }
+  ],
+
+  crmEnquiryWorkflow: [
+    {
+      step: 1,
+      actor: "Employee Portal",
+      title: "Submit Travel Enquiry",
+      badge: "POST /enquiries",
+      services: ["Natural-Language Prompt", "Trip Context", "Passport / Docs"],
+      description:
+        "When custom routing or multi-leg assistance is needed, the employee submits a travel enquiry describing destinations, dates, and preferences instead of self-booking.",
+      log: "[ENQUIRY] Enquiry #ENQ-319 submitted by Employee -> Queued for AI processing"
+    },
+    {
+      step: 2,
+      actor: "OpenAI Processor",
+      title: "AI Parse & Auto-Create Trip",
+      badge: "OpenAI Extraction",
+      services: ["NL Inquiry Parsing", "Draft Trip Card", "Service Detection"],
+      description:
+        "OpenAI parses the natural-language enquiry into structured itinerary requirements (origin, destination, dates, passengers, hotel/transfer needs) and automatically initializes a draft Trip Card.",
+      log: "[OPENAI] Parsed enquiry -> Draft Trip #TRV-4105 created with Flight + Hotel + Transfer requests"
+    },
+    {
+      step: 3,
+      actor: "Travel Agency",
+      title: "Verify & Send Quotations",
+      badge: "POST /agency/quotations",
+      services: ["Agent Verification", "Supplier Pricing", "Multi-Option Quote"],
+      description:
+        "Travel Agent reviews the AI-generated trip, verifies supplier availability, attaches curated flight/hotel/service options, and sends structured quotations back to the employee.",
+      log: "[AGENCY] Agent verified Trip #TRV-4105 -> 3 quotation options published to Employee"
+    },
+    {
+      step: 4,
+      actor: "Employee & Approval",
+      title: "Select Quote, Approve & Ticket",
+      badge: "Approve → Issue Ticket",
+      services: ["Quote Selection", "Multi-Level Approval", "GDS Ticket Issuance"],
+      description:
+        "Employee compares the agency quotations, selects one option, and submits it through their multi-level approval policy. Once approved, the Travel Agent issues the final ticket.",
+      log: "[COMPLETE] Option B selected -> Approvals passed -> Travel Agent issued final E-Ticket"
+    }
+  ],
+
+  crmModules: [
+    {
+      id: "super-admin",
+      name: "Super Admin",
+      subtitle: "Product Owner Service",
+      badge: "Microservice 01",
+      summary:
+        "Platform-level control plane responsible for onboarding corporates, provisioning core travel services, and mapping corporates to travel agencies.",
+      capabilities: [
+        "Onboards new Corporate accounts and grants Corporate Portal access",
+        "Creates and manages global travel services: Flight, Hotel, Transfer (Local & International), Visa (Inbound & Outbound), Insurance, Meet & Assist, Train, Private Jet, Cargo, and International Driving License",
+        "Assigns each Corporate to a dedicated Travel Agency partner"
+      ],
+      tags: ["Corporate Onboarding", "10 Travel Services", "Agency Assignment"]
+    },
+    {
+      id: "corporate-admin",
+      name: "Corporate Admin",
+      subtitle: "Enterprise Policy & Org Service",
+      badge: "Microservice 02",
+      summary:
+        "Manages corporate & sub-corporate hierarchies, single/bulk employee onboarding, travel policy compliance, multi-level approval rules, and executive reports.",
+      capabilities: [
+        "Single & Bulk Employee Onboarding (Employee ID, email, contact, reporting manager, policies, services) plus full corporate/sub-corporate editing",
+        "Travel Policies: Define price, travel date, and rule thresholds to flag bookings as In-Policy or Out-of-Policy",
+        "Multi-Level Approval Policies: Combine Level 1, Level 2, etc. using Static approvers or Dynamic rules (Org Structure: Company → Department → Cost Center, or Budget Owner)",
+        "Assigns approval & travel policies to employees and tracks Booking, Approval, and Sales reports"
+      ],
+      tags: ["Bulk Onboarding", "In/Out-Policy Rules", "Static & Dynamic Approvals", "Booking & Sales Reports"]
+    },
+    {
+      id: "employee-portal",
+      name: "Employee Portal",
+      subtitle: "End-User Self-Service",
+      badge: "Microservice 03",
+      summary:
+        "Enables corporate employees to manage travel profiles, build trip cards from live multi-supplier inventory, submit enquiries, and track approvals through ticketing.",
+      capabilities: [
+        "Email/password signup, personal profile, passport & travel documents, and dependent details management",
+        "Create Trip Cards (name, travel dates, assigned travel purpose) and attach Flight, Hotel, Transfer, Visa, Insurance, Meet & Assist, Train, Private Jet, Cargo, or International Driving License services",
+        "Live Search (source, destination, dates, passengers) integrated with Amadeus, Sabre, YGG (Yanolja Go Global), Expedia, Hotelbeds, Viator & Tune Protect APIs",
+        "Submit trips or selected Agency Quotations for multi-level approval; view issued tickets in profile to begin journey"
+      ],
+      tags: ["Trip Cards", "Multi-Supplier Search", "Passport & Dependents", "Quote Selection"]
+    },
+    {
+      id: "travel-agency",
+      name: "Travel Agency",
+      subtitle: "Fulfillment & Quotation Service",
+      badge: "Microservice 04",
+      summary:
+        "Dedicated agency workbench handling approved service requests and AI-assisted travel enquiries for assigned corporate accounts.",
+      capabilities: [
+        "Receives approved service requests from assigned Corporates and issues tickets/policies via Amadeus, Sabre, YGG, Expedia, Hotelbeds, Viator & Tune Protect APIs",
+        "Processes AI-parsed Enquiries: verifies AI-created draft trips, adds requested services, and prepares multi-option Quotations",
+        "Re-receives employee-approved quotation selections to finalize and issue tickets"
+      ],
+      tags: ["Ticket Issuance", "AI Enquiry Verification", "Quotation Builder", "7+ Supplier APIs"]
+    }
+  ],
+
+  crmInfra: [
+    {
+      label: "Architecture Pattern",
+      value: "Microservices (Independent Codebase per Module)"
+    },
+    {
+      label: "Auth Microservice",
+      value: "Dedicated Auth Service (JWT + AWS Cognito)"
+    },
+    {
+      label: "Shared Data Layer",
+      value: "MongoDB Cluster Shared Across All Modules"
+    },
+    {
+      label: "Suppliers & AI APIs",
+      value: "Amadeus · Sabre · YGG · Expedia · Hotelbeds · Viator · Tune Protect · OpenAI"
     }
   ],
 
   skills: [
-    { name: "Node.js", category: "backend", level: "Core Specialty", icon: "server" },
-    { name: "Express.js", category: "backend", level: "Core Specialty", icon: "zap" },
-    { name: "REST API", category: "backend", level: "Architecture", icon: "route" },
-    { name: "GraphQL", category: "backend", level: "API Design", icon: "share-2" },
-    { name: "PostGraphile", category: "backend", level: "Production", icon: "layers" },
-    { name: "JavaScript", category: "backend", level: "Primary Language", icon: "code" },
-    { name: "TypeScript", category: "backend", level: "Typed Systems", icon: "file-code" },
-    { name: "JWT & OAuth / RBAC", category: "backend", level: "Security", icon: "shield" },
+    { name: "Node.js", category: "backend", level: "Core Runtime" },
+    { name: "Express.js", category: "backend", level: "Backend Framework" },
+    { name: "RESTful APIs", category: "backend", level: "Architecture" },
+    { name: "GraphQL", category: "backend", level: "API Design" },
+    { name: "PostGraphile", category: "backend", level: "Schema-Driven API" },
+    { name: "tRPC", category: "backend", level: "Type-Safe APIs" },
+    { name: "JWT, OAuth & AWS Cognito", category: "backend", level: "Auth Microservice" },
+    { name: "Role-Based Access Control (RBAC)", category: "backend", level: "Authorization" },
 
-    { name: "MongoDB", category: "database", level: "NoSQL & Schemas", icon: "database" },
-    { name: "PostgreSQL", category: "database", level: "Migrations & Tuning", icon: "hard-drive" },
-    { name: "MySQL", category: "database", level: "Relational", icon: "table" },
-    { name: "AWS S3", category: "database", level: "Media Storage", icon: "cloud" },
+    { name: "React.js", category: "frontend", level: "SPA & Portals" },
+    { name: "TypeScript", category: "frontend", level: "Full-Stack Typing" },
+    { name: "JavaScript (ES6+)", category: "frontend", level: "Primary Language" },
+    { name: "HTML5 / CSS3 / SCSS", category: "frontend", level: "Responsive Styling" },
+    { name: "Tailwind CSS", category: "frontend", level: "Utility UI" },
+    { name: "PrimeReact & PrimeFlex", category: "frontend", level: "Component Suite" },
 
-    { name: "React.js", category: "frontend", level: "UI Integration", icon: "atom" },
-    { name: "HTML / CSS / SCSS", category: "frontend", level: "Responsive Styling", icon: "layout" },
-    { name: "Tailwind CSS", category: "frontend", level: "Utility UI", icon: "palette" },
-    { name: "PrimeReact & PrimeFlex", category: "frontend", level: "Component Suite", icon: "grid" },
+    { name: "MongoDB", category: "database", level: "Aggregation Pipelines & Schema Design" },
+    { name: "PostgreSQL", category: "database", level: "Migrations & Query Optimization" },
+    { name: "MySQL", category: "database", level: "Relational & HRMS" },
+    { name: "AWS S3", category: "database", level: "Cloud Media Storage" },
 
-    { name: "Jest & React Testing Library (RTL)", category: "tooling", level: "Testing", icon: "check-circle" },
-    { name: "Git", category: "tooling", level: "Version Control", icon: "git-branch" },
-    { name: "CI/CD", category: "tooling", level: "Automation", icon: "workflow" }
+    { name: "OpenAI API Integration", category: "tooling", level: "AI Automation" },
+    { name: "Cursor IDE", category: "tooling", level: "AI-First Workflow" },
+    { name: "Claude Opus", category: "tooling", level: "AI Engineering" },
+    { name: "OpenAI Codex", category: "tooling", level: "AI Acceleration" },
+    { name: "Docker", category: "tooling", level: "Containerization" },
+    { name: "CI/CD Pipelines", category: "tooling", level: "Deployment" },
+    { name: "Git", category: "tooling", level: "Version Control" },
+    { name: "Jest & React Testing Library (RTL)", category: "tooling", level: "Automated Testing" }
   ],
 
   education: [

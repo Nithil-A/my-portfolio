@@ -7,7 +7,12 @@
 window.PORTFOLIO_DATA = {
   personalInfo: {
     name: "Full-Stack Backend Engineer", // Replace with your full name, e.g. "Rahul Nair"
-    brandTag: "dev.backend()",
+    brandTag: "NITHIL A",
+    brandScrollTags: [
+      "Backend Developer",
+      "Full-Stack Developer",
+      "MERN Stack Developer"
+    ],
     role: "Backend-Focused Full-Stack Developer",
     experienceYears: "4.3",
     location: "Kerala / Bangalore, India",

@@ -16,6 +16,11 @@
     document.getElementById("aboutSummaryText").textContent = profile.summary;
     document.getElementById("footerOwner").textContent = profile.name;
     document.getElementById("navBrandText").textContent = profile.brandTag;
+    const brandScrollEl = document.getElementById("navBrandScrollText");
+    if (brandScrollEl) {
+      const tags = profile.brandScrollTags || ["Backend Developer"];
+      brandScrollEl.textContent = tags[0];
+    }
 
     const linksEl = document.getElementById("contactLinks");
     const items = [
@@ -613,6 +618,47 @@
      ======================================================================== */
   function initScrollChoreography() {
     const header = document.getElementById("siteHeader");
+    const brandScrollEl = document.getElementById("navBrandScrollText");
+    const scrollTags =
+      profile.brandScrollTags && profile.brandScrollTags.length
+        ? profile.brandScrollTags
+        : ["Backend Developer"];
+    let scrollTagIdx = 0;
+    let brandCycleTimer = null;
+    let brandSwapTimeout = null;
+
+    function stopBrandCycle() {
+      if (brandCycleTimer) {
+        clearInterval(brandCycleTimer);
+        brandCycleTimer = null;
+      }
+      if (brandSwapTimeout) {
+        clearTimeout(brandSwapTimeout);
+        brandSwapTimeout = null;
+      }
+      if (brandScrollEl) {
+        brandScrollEl.classList.remove("is-exiting", "is-entering");
+        scrollTagIdx = 0;
+        brandScrollEl.textContent = scrollTags[0];
+      }
+    }
+
+    function startBrandCycle() {
+      if (!brandScrollEl || brandCycleTimer || scrollTags.length <= 1) return;
+      brandCycleTimer = setInterval(() => {
+        if (!header.classList.contains("scrolled")) return;
+        brandScrollEl.classList.add("is-exiting");
+        brandSwapTimeout = setTimeout(() => {
+          scrollTagIdx = (scrollTagIdx + 1) % scrollTags.length;
+          brandScrollEl.textContent = scrollTags[scrollTagIdx];
+          brandScrollEl.classList.remove("is-exiting");
+          brandScrollEl.classList.add("is-entering");
+          void brandScrollEl.offsetWidth;
+          brandScrollEl.classList.remove("is-entering");
+        }, 230);
+      }, 2400);
+    }
+
     const progress = document.getElementById("scrollProgress");
     const railFill = document.getElementById("timelineRailFill");
     const timelineWrapper = document.querySelector(".timeline-wrapper");
@@ -638,7 +684,13 @@
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
       progress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-      header.classList.toggle("scrolled", scrollY > 36);
+      const isScrolled = scrollY > 36;
+      header.classList.toggle("scrolled", isScrolled);
+      if (isScrolled) {
+        startBrandCycle();
+      } else {
+        stopBrandCycle();
+      }
 
       // Timeline rail fill
       if (timelineWrapper && railFill) {

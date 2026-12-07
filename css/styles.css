@@ -255,6 +255,53 @@ button {
   box-shadow: 0 0 12px var(--accent-1);
 }
 
+.brand-swap {
+  display: inline-grid;
+  align-items: center;
+  min-width: 20ch;
+  overflow: hidden;
+  height: 1.4em;
+}
+
+.brand-text-default,
+.brand-text-scrolled {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transition: transform 0.38s var(--ease-out-expo), opacity 0.32s ease;
+}
+
+.brand-text-default {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.brand-text-scrolled {
+  transform: translateY(100%);
+  opacity: 0;
+  color: var(--accent-2);
+}
+
+.site-header.scrolled .brand-text-default {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.site-header.scrolled .brand-text-scrolled {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.site-header.scrolled .brand-text-scrolled.is-exiting {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.site-header.scrolled .brand-text-scrolled.is-entering {
+  transition: none;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
